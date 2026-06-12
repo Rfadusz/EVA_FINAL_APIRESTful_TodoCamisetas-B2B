@@ -1,0 +1,207 @@
+openapi: 3.0.0
+info:
+  title: API TodoCamisetas B2B
+  description: API RESTful en PHP puro para gestión de inventario, clientes y cálculo dinámico de ofertas B2B.
+  version: 1.0.0
+servers:
+  - url: http://localhost/TodoCamisetas
+    description: Servidor Local Laragon
+
+paths:
+  /camisetas:
+    get:
+      summary: Obtiene la lista de todas las camisetas
+      responses:
+        '200':
+          description: Lista de camisetas obtenida con éxito
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Camiseta'
+        '500':
+          $ref: '#/components/responses/Error500'
+    post:
+      summary: Crea una nueva camiseta
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CamisetaInput'
+      responses:
+        '201':
+          description: Camiseta creada exitosamente
+          content:
+            application/json:
+              example:
+                mensaje: "Camiseta creada con éxito"
+                id: 3
+        '400':
+          $ref: '#/components/responses/Error400'
+        '500':
+          $ref: '#/components/responses/Error500'
+
+  /camisetas/{id}:
+    get:
+      summary: Obtiene una camiseta específica y calcula su precio dinámico si se envía cliente_id
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+          description: ID numérico de la camiseta
+        - in: query
+          name: cliente_id
+          required: false
+          schema:
+            type: integer
+          description: ID del cliente para aplicar lógica de oferta Preferencial
+      responses:
+        '200':
+          description: Camiseta encontrada con precio dinámico calculado y tallas disponibles
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CamisetaDetalle'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '500':
+          $ref: '#/components/responses/Error500'
+
+  /camisetas/{id}/tallas:
+    get:
+      summary: Obtiene las tallas asignadas a una camiseta
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Lista de tallas
+          content:
+            application/json:
+              example:
+                - id: 2
+                  nombre: "M"
+                - id: 3
+                  nombre: "L"
+        '404':
+          $ref: '#/components/responses/Error404'
+
+  /clientes:
+    get:
+      summary: Obtiene la lista de clientes B2B
+      responses:
+        '200':
+          description: Lista de clientes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cliente'
+        '500':
+          $ref: '#/components/responses/Error500'
+
+components:
+  schemas:
+    Camiseta:
+      type: object
+      properties:
+        id:
+          type: integer
+        titulo:
+          type: string
+        club:
+          type: string
+        precio:
+          type: integer
+        precio_oferta:
+          type: integer
+          nullable: true
+    CamisetaInput:
+      type: object
+      required:
+        - titulo
+        - club
+        - pais
+        - tipo
+        - color
+        - precio
+        - codigo_producto
+      properties:
+        titulo:
+          type: string
+          example: "Camiseta Visita 2026"
+        club:
+          type: string
+          example: "Colo Colo"
+        pais:
+          type: string
+          example: "Chile"
+        tipo:
+          type: string
+          example: "Visita"
+        color:
+          type: string
+          example: "Negro"
+        precio:
+          type: integer
+          example: 40000
+        codigo_producto:
+          type: string
+          example: "CC2026V"
+        tallas:
+          type: array
+          items:
+            type: integer
+          example: [1, 2]
+    CamisetaDetalle:
+      allOf:
+        - $ref: '#/components/schemas/Camiseta'
+        - type: object
+          properties:
+            precio_final:
+              type: integer
+              description: Precio calculado basado en la categoría del cliente
+            tallas_disponibles:
+              type: array
+              items:
+                type: string
+    Cliente:
+      type: object
+      properties:
+        id:
+          type: integer
+        nombre_comercial:
+          type: string
+        rut:
+          type: string
+        categoria:
+          type: string
+          enum: [Regular, Preferencial]
+
+  responses:
+    Error400:
+      description: Faltan campos obligatorios (Bad Request)
+      content:
+        application/json:
+          example:
+            error: "Faltan campos obligatorios"
+    Error404:
+      description: Recurso no encontrado (Not Found)
+      content:
+        application/json:
+          example:
+            error: "Camiseta no encontrada"
+    Error500:
+      description: Error interno del servidor o de base de datos
+      content:
+        application/json:
+          example:
+            error: "Error interno en la base de datos"

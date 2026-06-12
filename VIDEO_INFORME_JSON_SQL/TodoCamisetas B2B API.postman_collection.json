@@ -1,0 +1,447 @@
+{
+  "info": {
+    "_postman_id": "b62c8993-04bd-4ec7-8864-7f19fce5f855",
+    "name": "TodoCamisetas B2B API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53801980",
+    "_collection_link": "https://go.postman.co/collection/53801980-b62c8993-04bd-4ec7-8864-7f19fce5f855?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Crear Camiseta (POST)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"titulo\": \"Camiseta Visita 2026\",\r\n    \"club\": \"Colo Colo\",\r\n    \"pais\": \"Chile\",\r\n    \"tipo\": \"Visita\",\r\n    \"color\": \"Negro\",\r\n    \"precio\": 40000,\r\n    \"codigo_producto\": \"CC2026V\",\r\n    \"tallas\": [1, 2]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/TodoCamisetas/camisetas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "TodoCamisetas",
+            "camisetas"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Crear Camiseta (POST)",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"titulo\": \"Camiseta Visita 2026\",\r\n    \"club\": \"Colo Colo\",\r\n    \"pais\": \"Chile\",\r\n    \"tipo\": \"Visita\",\r\n    \"color\": \"Negro\",\r\n    \"precio\": 40000,\r\n    \"codigo_producto\": \"CC2026V\",\r\n    \"tallas\": [1, 2]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost/TodoCamisetas/camisetas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "TodoCamisetas",
+                "camisetas"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Fri, 12 Jun 2026 03:45:05 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Apache/2.4.66 (Win64) OpenSSL/3.0.18 PHP/8.3.30"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.3.30"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, PUT, DELETE, OPTIONS"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With"
+            },
+            {
+              "key": "Content-Length",
+              "value": "49"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5, max=100"
+            },
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=UTF-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"mensaje\": \"Camiseta creada con éxito\",\n    \"id\": \"3\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete camiseta (DELETE)",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "DELETE",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"titulo\": \"Camiseta Visita 2026\",\r\n    \"club\": \"Colo Colo\",\r\n    \"pais\": \"Chile\",\r\n    \"tipo\": \"Visita\",\r\n    \"color\": \"Negro\",\r\n    \"precio\": 40000,\r\n    \"codigo_producto\": \"CC2026V\",\r\n    \"tallas\": [1, 2]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/TodoCamisetas/camisetas/2",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "TodoCamisetas",
+            "camisetas",
+            "2"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Delete camiseta (DELETE)",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"titulo\": \"Camiseta Visita 2026\",\r\n    \"club\": \"Colo Colo\",\r\n    \"pais\": \"Chile\",\r\n    \"tipo\": \"Visita\",\r\n    \"color\": \"Negro\",\r\n    \"precio\": 40000,\r\n    \"codigo_producto\": \"CC2026V\",\r\n    \"tallas\": [1, 2]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost/TodoCamisetas/camisetas/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "TodoCamisetas",
+                "camisetas",
+                "3"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Fri, 12 Jun 2026 03:48:00 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Apache/2.4.66 (Win64) OpenSSL/3.0.18 PHP/8.3.30"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.3.30"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, PUT, DELETE, OPTIONS"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With"
+            },
+            {
+              "key": "Content-Length",
+              "value": "43"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5, max=100"
+            },
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=UTF-8"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n    \"mensaje\": \"Camiseta eliminada con éxito\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get de camisetas (GET)",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"titulo\": \"Camiseta Visita 2026\",\r\n    \"club\": \"Colo Colo\",\r\n    \"pais\": \"Chile\",\r\n    \"tipo\": \"Visita\",\r\n    \"color\": \"Negro\",\r\n    \"precio\": 40000,\r\n    \"codigo_producto\": \"CC2026V\",\r\n    \"tallas\": [1, 2]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/TodoCamisetas/clientes",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "TodoCamisetas",
+            "clientes"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Get de camisetas (GET)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"titulo\": \"Camiseta Visita 2026\",\r\n    \"club\": \"Colo Colo\",\r\n    \"pais\": \"Chile\",\r\n    \"tipo\": \"Visita\",\r\n    \"color\": \"Negro\",\r\n    \"precio\": 40000,\r\n    \"codigo_producto\": \"CC2026V\",\r\n    \"tallas\": [1, 2]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost/TodoCamisetas/clientes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "TodoCamisetas",
+                "clientes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Fri, 12 Jun 2026 03:48:07 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Apache/2.4.66 (Win64) OpenSSL/3.0.18 PHP/8.3.30"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.3.30"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, PUT, DELETE, OPTIONS"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With"
+            },
+            {
+              "key": "Content-Length",
+              "value": "433"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5, max=100"
+            },
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=UTF-8"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n    {\n        \"id\": 1,\n        \"nombre_comercial\": \"90minutos\",\n        \"rut\": \"76.123.456-7\",\n        \"direccion\": \"Providencia, Santiago\",\n        \"categoria\": \"Preferencial\",\n        \"contacto_nombre\": \"Juan Pérez\",\n        \"contacto_correo\": \"juan@90minutos.cl\",\n        \"porcentaje_oferta\": \"10.00\"\n    },\n    {\n        \"id\": 2,\n        \"nombre_comercial\": \"tdeportes\",\n        \"rut\": \"77.987.654-3\",\n        \"direccion\": \"Ñuñoa, Santiago\",\n        \"categoria\": \"Regular\",\n        \"contacto_nombre\": \"Ana Gómez\",\n        \"contacto_correo\": \"ana@tdeportes.cl\",\n        \"porcentaje_oferta\": \"0.00\"\n    }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Tallas de camisetas (GET)",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"titulo\": \"Camiseta Visita 2026\",\r\n    \"club\": \"Colo Colo\",\r\n    \"pais\": \"Chile\",\r\n    \"tipo\": \"Visita\",\r\n    \"color\": \"Negro\",\r\n    \"precio\": 40000,\r\n    \"codigo_producto\": \"CC2026V\",\r\n    \"tallas\": [1, 2]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost/TodoCamisetas/camisetas/1/tallas",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "TodoCamisetas",
+            "camisetas",
+            "1",
+            "tallas"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Tallas de camisetas (GET)",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"titulo\": \"Camiseta Visita 2026\",\r\n    \"club\": \"Colo Colo\",\r\n    \"pais\": \"Chile\",\r\n    \"tipo\": \"Visita\",\r\n    \"color\": \"Negro\",\r\n    \"precio\": 40000,\r\n    \"codigo_producto\": \"CC2026V\",\r\n    \"tallas\": [1, 2]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost/TodoCamisetas/camisetas/1/tallas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "path": [
+                "TodoCamisetas",
+                "camisetas",
+                "1",
+                "tallas"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": null,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Fri, 12 Jun 2026 03:48:15 GMT"
+            },
+            {
+              "key": "Server",
+              "value": "Apache/2.4.66 (Win64) OpenSSL/3.0.18 PHP/8.3.30"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.3.30"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Access-Control-Allow-Methods",
+              "value": "GET, POST, PUT, DELETE, OPTIONS"
+            },
+            {
+              "key": "Access-Control-Allow-Headers",
+              "value": "Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With"
+            },
+            {
+              "key": "Content-Length",
+              "value": "45"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5, max=100"
+            },
+            {
+              "key": "Connection",
+              "value": "Keep-Alive"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=UTF-8"
+            }
+          ],
+          "cookie": [],
+          "body": "[\n    {\n        \"id\": 2,\n        \"nombre\": \"M\"\n    },\n    {\n        \"id\": 3,\n        \"nombre\": \"L\"\n    }\n]"
+        }
+      ]
+    }
+  ]
+}
